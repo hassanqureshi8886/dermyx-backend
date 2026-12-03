@@ -55,11 +55,17 @@ const validateCoupon = async (req, res) => {
 }
 
 // Every code with how often it was redeemed, for the admin panel.
+// Accepts an optional `since` body param (Unix ms timestamp) to restrict stats
+// to orders placed on or after that date. All-time stats are returned when
+// `since` is absent or falsy.
 const listCoupons = async (req, res) => {
     try {
+        const since = Number(req.body.since) || null
         const coupons = await couponModel.find({}).lean()
+
+        const dateMatch = since ? { date: { $gte: since } } : {}
         const usage = await orderModel.aggregate([
-            { $match: { couponCode: { $nin: [null, ''] } } },
+            { $match: { couponCode: { $nin: [null, ''] }, ...dateMatch } },
             {
                 $group: {
                     _id: { $toUpper: '$couponCode' },
