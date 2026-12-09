@@ -61,9 +61,18 @@ const validateCoupon = async (req, res) => {
 const listCoupons = async (req, res) => {
     try {
         const since = Number(req.body.since) || null
+        const until = Number(req.body.until) || null
         const coupons = await couponModel.find({}).lean()
 
-        const dateMatch = since ? { date: { $gte: since } } : {}
+        // Build date filter: range preset sends only `since`, custom date picker
+        // sends both `since` (start of day) and `until` (end of day) so only
+        // orders on that exact day are counted.
+        let dateMatch = {}
+        if (since && until) {
+            dateMatch = { date: { $gte: since, $lte: until } }
+        } else if (since) {
+            dateMatch = { date: { $gte: since } }
+        }
         const usage = await orderModel.aggregate([
             { $match: { couponCode: { $nin: [null, ''] }, ...dateMatch } },
             {
