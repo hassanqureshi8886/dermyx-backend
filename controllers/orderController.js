@@ -5,8 +5,8 @@ import productModel from "../models/productModel.js";
 import { sendMail, emailShell, escapeHtml, safeSubject } from "../config/mailer.js";
 import { findCoupon } from "./couponController.js";
 
-const DELIVERY_FEE = 250
-const FREE_SHIPPING_THRESHOLD = 3000
+const DELIVERY_FEE = 150
+const FREE_SHIPPING_THRESHOLD = Infinity
 
 // Mirrors the bundle pricing shown in the storefront: the discount depends on
 // how many units of one product are bought.
