@@ -6,11 +6,11 @@ import { sendMail, emailShell, escapeHtml, safeSubject } from "../config/mailer.
 import { findCoupon } from "./couponController.js";
 
 const DELIVERY_FEE = 200
-const FREE_SHIPPING_THRESHOLD = Infinity
+const FREE_SHIPPING_THRESHOLD = 5000
 
-// Bundle pricing: Buy 2 = 5% off, Buy 3 = 10% off.
+// Bundle pricing: Buy 2 = 5% off, Buy 3 = 5% off.
 const bundleUnitPrice = (basePrice, quantity) => {
-    const discount = quantity >= 3 ? 0.10 : quantity >= 2 ? 0.05 : 0
+    const discount = quantity >= 2 ? 0.05 : 0
     return +(Number(basePrice) * (1 - discount)).toFixed(2)
 }
 
