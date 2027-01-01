@@ -8,8 +8,11 @@ import { findCoupon } from "./couponController.js";
 const DELIVERY_FEE = 200
 const FREE_SHIPPING_THRESHOLD = Infinity
 
-// No bundle discounts — all quantities pay the full unit price.
-const bundleUnitPrice = (basePrice, _quantity) => +Number(basePrice).toFixed(2)
+// Bundle pricing: Buy 2 = 5% off, Buy 3 = 10% off.
+const bundleUnitPrice = (basePrice, quantity) => {
+    const discount = quantity >= 3 ? 0.10 : quantity >= 2 ? 0.05 : 0
+    return +(Number(basePrice) * (1 - discount)).toFixed(2)
+}
 
 const ADDRESS_LIMITS = {
     firstName: 80,
