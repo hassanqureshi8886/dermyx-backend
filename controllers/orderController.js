@@ -5,7 +5,7 @@ import productModel from "../models/productModel.js";
 import { sendMail, emailShell, escapeHtml, safeSubject } from "../config/mailer.js";
 import { findCoupon } from "./couponController.js";
 
-const DELIVERY_FEE = 150
+const DELIVERY_FEE = 200
 const FREE_SHIPPING_THRESHOLD = Infinity
 
 // No bundle discounts — all quantities pay the full unit price.
